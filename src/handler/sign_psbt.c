@@ -954,6 +954,13 @@ preprocess_outputs(dispatcher_context_t *dc,
 
         output.in_out.scriptPubKey_len = result_len;
 
+        // --- RGB/RGB OP_RETURN logic ---
+        if (is_opreturn(output.in_out.scriptPubKey, output.in_out.scriptPubKey_len)) {
+            // Allow OP_RETURN outputs (for RGB or other protocols)
+            continue;
+        }
+        // --- End RGB logic ---
+
         int is_internal = is_in_out_internal(dc, st, sign_psbt_cache, &output.in_out, false);
 
         if (is_internal < 0) {

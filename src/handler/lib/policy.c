@@ -1498,7 +1498,8 @@ bool is_wallet_policy_standard(dispatcher_context_t *dispatcher_context,
     const uint32_t H = BIP32_FIRST_HARDENED_CHILD;
     if (key_info.master_key_derivation_len != 3 ||
         key_info.master_key_derivation[0] != H + bip44_purpose ||
-        key_info.master_key_derivation[1] != H + BIP44_COIN_TYPE ||
+        (key_info.master_key_derivation[1] != H + BIP44_COIN_TYPE &&
+        key_info.master_key_derivation[1] != H + BIP44_BTC_COIN_TYPE) ||
         key_info.master_key_derivation[2] < H ||
         key_info.master_key_derivation[2] > H + MAX_BIP44_ACCOUNT_RECOMMENDED) {
         return false;

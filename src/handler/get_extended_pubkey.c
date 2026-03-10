@@ -83,7 +83,7 @@ static bool is_path_safe_for_pubkey_export(const uint32_t bip32_path[], size_t b
     }
 
     uint32_t coin_type = bip32_path[1] & 0x7FFFFFFF;
-    if (coin_type != BIP44_COIN_TYPE) {
+    if (coin_type != BIP44_COIN_TYPE && coin_type != BIP44_BTC_COIN_TYPE) {
         return false;
     }
 
